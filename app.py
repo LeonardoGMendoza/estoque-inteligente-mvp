@@ -91,6 +91,40 @@ translations = {
         "spin_credit": "Bloqueando garantía y liberando {loan} USDC en la red Stellar...",
         "success_credit": "Inventario con rotación saludable. Crédito de emergencia bloqueado.",
         "currency": "US$"
+    },
+    "EN": {
+        "title": "Smart Inventory & DeFi Financing",
+        "subtitle": "Anticipate stockouts with **AI** and unlock working capital via **RWA contracts on Stellar**.",
+        "config_header": "⚙️ Business Settings",
+        "prod_name": "Product Name",
+        "prod_default": "Coffee Bags (50kg)",
+        "curr_inv": "Current Inventory (Units)",
+        "price_unit": "Cost Value per Unit",
+        "wallet_header": "💳 Web3 Wallet",
+        "wallet_info": "Connect to access decentralized credit.",
+        "btn_generate": "Generate Stellar Wallet",
+        "generating": "Generating keys on the Blockchain...",
+        "funding": "Funding wallet via Testnet...",
+        "connected": "Connected to Testnet",
+        "balance": "Current Balance (XLM / USDC)",
+        "risk_analysis": "📊 Risk Analysis",
+        "phys_stock": "Physical Stock",
+        "time_rem": "Time Remaining",
+        "est_date": "Estimated End Date",
+        "alert_crit": "🚨 STOCKOUT ALERT",
+        "alert_stab": "Stable",
+        "chart_title": "Date (Last 90 days)",
+        "chart_y": "Units Sold",
+        "defi_header": "⛓️ Credit Market (RWA)",
+        "defi_desc": "Instead of leaving your capital frozen on the shelf, you can **tokenize** your stock of *{prod}* on the Stellar network and use it as collateral for immediate liquidity.",
+        "collateral": "**Physical Collateral:** {inv} units x {cur} {price} = **{cur} {total}**",
+        "ltv": "**Permitted LTV (Loan-to-Value):** 70%",
+        "limit": "💰 **Pre-Approved Credit Limit:** {cur} {loan} (settled in USDC)",
+        "warn_connect": "Connect wallet to request credit.",
+        "btn_credit": "🚀 Issue Soroban Contract & Withdraw Credit",
+        "spin_credit": "Locking collateral and releasing {loan} USDC on the Stellar network...",
+        "success_credit": "Inventory has healthy turnover. Emergency credit is locked.",
+        "currency": "US$"
     }
 }
 
@@ -100,8 +134,13 @@ if 'secret_key' not in st.session_state: st.session_state.secret_key = None
 if 'balance' not in st.session_state: st.session_state.balance = 0.0
 
 st.sidebar.markdown("### 🌐 Idioma / Language")
-lang = st.sidebar.radio("", ["Português (PT)", "Español (ES)"])
-t = translations["PT"] if "PT" in lang else translations["ES"]
+lang = st.sidebar.radio("", ["Português (PT)", "Español (ES)", "English (EN)"])
+if "PT" in lang:
+    t = translations["PT"]
+elif "ES" in lang:
+    t = translations["ES"]
+else:
+    t = translations["EN"]
 
 # Cabeçalho Principal
 col_logo, col_title = st.columns([1, 15])
